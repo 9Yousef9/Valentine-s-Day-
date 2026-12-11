@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d20">
+<title>TIMIVERSE | A Secret World Made for Timi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --midnight:#100d20;
+    --purple:#25153c;
+    --pink:#f3a6c8;
+    --gold:#e8d5a3;
+    --white:#fff;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html,body {
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:var(--midnight);
+    color:var(--white);
+    font-family:'Cairo',sans-serif;
+}
+
+button { touch-action:manipulation; }
+
+.scroll-container {
+    width:100%;
+    height:100%;
+    height:100dvh;
+    overflow-y:auto;
+    scroll-snap-type:y mandatory;
+    scroll-behavior:smooth;
+    overscroll-behavior-y:contain;
+    scrollbar-width:none;
+}
+.scroll-container::-webkit-scrollbar { display:none; }
+
+.section {
+    width:100%;
+    min-height:100vh;
+    min-height:100svh;
+    min-height:100dvh;
+    scroll-snap-align:start;
+    scroll-snap-stop:always;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    padding:65px 16px;
+    background-color:var(--midnight);
+    background-size:cover;
+    background-position:center center;
+    background-repeat:no-repeat;
+    isolation:isolate;
+}
+
+/* خلفية أوضح: تعتيم شبه معدوم */
+.section::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        180deg,
+        rgba(10,5,20,.02) 0%,
+        rgba(10,5,20,.05) 55%,
+        rgba(10,5,20,.10) 100%
+    );
+    z-index:0;
+    pointer-events:none;
+}
+
+.section::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(
+        ellipse at center,
+        transparent 65%,
+        rgba(10,5,20,.04) 100%
+    );
+    z-index:0;
+    pointer-events:none;
+}
+
+/* خلفية كل صفحة */
+#sec-1 { background-image:url("https://i.postimg.cc/9rkJf810/d87a756e52b54348ae7fa88545313fe9.jpg"); }
+#sec-2 { background-image:url("https://i.postimg.cc/GHtXdwP8/04dccc1ff9826e0d656bfd5a41cf2da2.jpg"); }
+#sec-3 { background-image:url("https://i.postimg.cc/xcZtdxg5/6023a94f86d7ee79b3c7351150600064.jpg"); }
+#sec-4 { background-image:url("https://i.postimg.cc/Whz5TLm2/846b223fc940ecdace99a334610d14b4.jpg"); }
+#sec-5 { background-image:url("https://i.postimg.cc/BXbm49TR/c7ea428743afe115412dd8db5edc02f9.jpg"); }
+#sec-6 { background-image:url("https://i.postimg.cc/TpsCP7QD/a11e274755c0a04bfe9a77424b0ff918.jpg"); }
+#sec-7 { background-image:url("https://i.postimg.cc/87rwfRnd/b2b0b003fa594e5a557b7577fbc15458.jpg"); }
+#sec-8 { background-image:url("https://i.postimg.cc/mPFV1Y6K/6108d8c02ea323072cdd1ba69bc7e814.jpg"); }
+#sec-9 { background-image:url("https://i.postimg.cc/Ln5x2KkK/22b4fcd1bb7160d23b69629b5ab092d8.jpg"); }
+
+.glass-card {
+    width:100%;
+    max-width:650px;
+    max-height:82vh;
+    max-height:82svh;
+    max-height:82dvh;
+    overflow-y:auto;
+    overscroll-behavior: contain;
+    padding:32px 23px;
+    text-align:center;
+    position:relative;
+    z-index:2;
+    border:1px solid rgba(232,213,163,.42);
+    border-radius:28px;
+    background:rgba(16,10,30,.18);
+    backdrop-filter:blur(1px);
+    -webkit-backdrop-filter:blur(1px);
+    box-shadow:
+        0 15px 50px rgba(0,0,0,.18),
+        inset 0 0 25px rgba(243,166,200,.04);
+    opacity:0;
+    transform:translateY(28px) scale(.98);
+    transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1);
+}
+
+.glass-card::-webkit-scrollbar { width:4px; }
+.glass-card::-webkit-scrollbar-thumb {
+    background:var(--pink);
+    border-radius:10px;
+}
+
+.section.active .glass-card {
+    opacity:1;
+    transform:translateY(0) scale(1);
+}
+
+.eyebrow {
+    color:#ffd0e3;
+    font-size:.8rem;
+    letter-spacing:2px;
+    margin-bottom:12px;
+    font-weight:900;
+    text-shadow:0 2px 9px rgba(0,0,0,.85);
+}
+
+h2 {
+    color:var(--gold);
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.7rem,6vw,2.4rem);
+    line-height:1.4;
+    margin-bottom:8px;
+    text-shadow:0 2px 12px rgba(0,0,0,.85),0 0 20px rgba(232,213,163,.3);
+}
+
+.subtitle {
+    color:#ffc4df;
+    font-size:1.1rem;
+    font-weight:900;
+    margin-bottom:23px;
+    text-shadow:0 2px 9px rgba(0,0,0,.9);
+}
+
+p {
+    color:#fff;
+    font-size:clamp(.98rem,3.8vw,1.12rem);
+    line-height:2;
+    margin-bottom:17px;
+    text-shadow:0 2px 7px rgba(0,0,0,.95);
+}
+
+.highlight { color:#ffe7b0; font-weight:900; }
+.pink { color:#ffd0e3; font-weight:900; }
+
+.divider {
+    width:90px;
+    height:1px;
+    margin:22px auto;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    box-shadow:0 0 10px rgba(232,213,163,.45);
+}
+
+.btn {
+    display:block;
+    width:100%;
+    max-width:320px;
+    min-height:52px;
+    margin:20px auto 0;
+    padding:12px 20px;
+    border:1px solid var(--gold);
+    border-radius:35px;
+    background:linear-gradient(110deg,rgba(53,32,78,.94),rgba(155,82,127,.94),rgba(226,155,189,.96));
+    color:white;
+    font-family:'Cairo',sans-serif;
+    font-size:1.05rem;
+    font-weight:900;
+    cursor:pointer;
+    box-shadow:0 0 22px rgba(243,166,200,.25);
+    transition:transform .25s,filter .25s;
+}
+.btn:active { transform:scale(.97); }
+.btn:disabled {
+    opacity:.38;
+    filter:grayscale(1);
+    cursor:not-allowed;
+}
+
+.interactive-area {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+    gap:14px;
+    margin:25px 0;
+}
+
+.rune {
+    font-size:2.7rem;
+    cursor:pointer;
+    transition:.35s;
+    filter:drop-shadow(0 0 8px rgba(243,166,200,.45));
+    user-select:none;
+}
+.rune.active {
+    transform:scale(1.25);
+    filter:drop-shadow(0 0 18px var(--pink));
+}
+
+.hidden-star {
+    font-size:2rem;
+    opacity:.42;
+    cursor:pointer;
+    transition:.3s;
+    padding:8px;
+    user-select:none;
+    filter:drop-shadow(0 0 5px rgba(232,213,163,.5));
+}
+.hidden-star:focus-visible {
+    outline:2px solid var(--gold);
+    border-radius:12px;
+}
+.hidden-star.active {
+    opacity:1;
+    transform:scale(1.3);
+    filter:drop-shadow(0 0 15px var(--gold));
+}
+
+.choice-btn {
+    flex:1;
+    min-width:105px;
+    padding:13px 8px;
+    border:1px solid rgba(243,166,200,.75);
+    border-radius:17px;
+    background:rgba(37,21,60,.72);
+    color:white;
+    font-family:'Cairo',sans-serif;
+    font-size:.95rem;
+    font-weight:700;
+    cursor:pointer;
+    transition:.3s;
+}
+.choice-btn.selected {
+    background:linear-gradient(120deg,rgba(99,59,112,.95),rgba(209,124,169,.95));
+    border-color:var(--gold);
+    box-shadow:0 0 20px rgba(243,166,200,.3);
+}
+
+.glow-text {
+    font-size:clamp(2.5rem,9vw,4rem);
+    color:var(--pink);
+    font-weight:900;
+    margin:20px 0;
+    text-shadow:0 0 15px var(--pink),0 0 35px rgba(243,166,200,.5);
+    animation:glow 2s infinite alternate;
+}
+@keyframes glow {
+    from {opacity:.85;filter:brightness(.95)}
+    to {opacity:1;filter:brightness(1.2)}
+}
+
+.signature {
+    display:block;
+    color:var(--gold);
+    font-family:'Playfair Display',serif;
+    font-size:1.35rem;
+    letter-spacing:2px;
+    margin-top:20px;
+    text-shadow:0 2px 8px rgba(0,0,0,.7);
+}
+
+.progress-track {
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:4px;
+    background:rgba(255,255,255,.15);
+    z-index:100;
+}
+.progress-fill {
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,var(--pink),var(--gold));
+    box-shadow:0 0 15px var(--gold);
+    transition:width .35s;
+}
+
+.page-number {
+    position:fixed;
+    top:15px;
+    left:15px;
+    z-index:100;
+    color:var(--gold);
+    font-size:.75rem;
+    background:rgba(10,5,20,.58);
+    border:1px solid rgba(232,213,163,.4);
+    border-radius:20px;
+    padding:6px 12px;
+    backdrop-filter:blur(6px);
+}
+
+/* ===== زر الموسيقى ===== */
+.music-btn {
+    position: fixed;
+    top: 13px;
+    right: 13px;
+    z-index: 101;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(232,213,163,.45);
+    border-radius: 50%;
+    background: rgba(10,5,20,.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--gold);
+    cursor: pointer;
+    transition: transform .22s ease, box-shadow .22s ease, color .22s ease;
+    touch-action: manipulation;
+}
+.music-btn:active { transform: scale(.92); }
+.music-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.music-btn.playing {
+    color: var(--pink);
+    box-shadow: 0 0 16px rgba(243,166,200,.45);
+}
+.eq {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 16px;
+}
+.eq i {
+    display: block;
+    width: 3px;
+    height: 100%;
+    background: currentColor;
+    border-radius: 2px;
+    transform-origin: bottom;
+    transform: scaleY(.28);
+    transition: transform .3s ease;
+}
+.music-btn.playing .eq i { animation: eqBar .9s ease-in-out infinite; }
+.music-btn.playing .eq i:nth-child(2) { animation-delay: .18s; }
+.music-btn.playing .eq i:nth-child(3) { animation-delay: .36s; }
+.music-btn.playing .eq i:nth-child(4) { animation-delay: .54s; }
+@keyframes eqBar {
+    0%, 100% { transform: scaleY(.25); }
+    50%      { transform: scaleY(1); }
+}
+
+.floating-hearts {
+    position:fixed;
+    inset:0;
+    z-index:5;
+    pointer-events:none;
+    overflow:hidden;
+}
+.heart {
+    position:absolute;
+    bottom:-35px;
+    animation:floatHeart linear forwards;
+    opacity:0;
+}
+@keyframes floatHeart {
+    0% {transform:translateY(0) rotate(0) scale(.5);opacity:0}
+    15% {opacity:.65}
+    100% {transform:translateY(-110vh) rotate(35deg) scale(1.2);opacity:0}
+}
+
+.scroll-hint {
+    position:absolute;
+    bottom:17px;
+    left:50%;
+    transform:translateX(-50%);
+    color:var(--gold);
+    font-size:.85rem;
+    opacity:.9;
+    animation:hint 1.8s infinite;
+    z-index:3;
+    pointer-events:none;
+    text-shadow:0 2px 8px rgba(0,0,0,.8);
+}
+@keyframes hint {
+    0%,100% {transform:translate(-50%,0);opacity:.55}
+    50% {transform:translate(-50%,-8px);opacity:1}
+}
+
+.final-message {
+    border-top:1px solid rgba(232,213,163,.4);
+    padding-top:20px;
+    margin-top:25px;
+    color:#ffe0ed;
+    font-family:'Playfair Display',serif;
+    line-height:2;
+    text-shadow:0 2px 8px rgba(0,0,0,.75);
+}
+
+@media(max-width:600px) {
+    .section {
+        padding:58px 13px;
+        background-position:center center;
+    }
+    .glass-card {
+        max-height:80dvh;
+        padding:27px 17px;
+        background:rgba(16,10,30,.22);
+        backdrop-filter:blur(1px);
+        -webkit-backdrop-filter:blur(1px);
+    }
+    p { line-height:1.9; }
+    .scroll-hint { bottom:9px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        scroll-behavior:auto !important;
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+        transition-duration:.01ms !important;
+    }
+    .music-btn.playing .eq i { animation: none; transform: scaleY(.7); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- الأغنية -->
+<audio id="bg-music" loop preload="auto" playsinline>
+    <source src="https://files.catbox.moe/zjpkuq.mp3" type="audio/mpeg">
+</audio>
+
+<div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+<div class="page-number" id="page-number">01 / 09</div>
+
+<!-- زر الموسيقى -->
+<button class="music-btn" id="music-btn" aria-label="تشغيل الموسيقى" aria-pressed="false">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</button>
+
+<div class="floating-hearts" id="hearts" aria-hidden="true"></div>
+
+<div class="scroll-container" id="scroll-container">
+
+<!-- 1: البداية -->
+<section class="section active" id="sec-1">
+<div class="glass-card">
+    <div class="eyebrow">A SPECIAL GIFT</div>
+    <h2>TIMIVERSE</h2>
+    <div class="subtitle">A SECRET WORLD MADE FOR TIMI</div>
+    <div class="divider"></div>
+    <p>في ليلة مختلفة عن كل الليالي... وتحت سماء مليانة نجوم، كان فيه عالم صغير مستني لحظة واحدة علشان يفتح أبوابه.</p>
+    <p>عالم اتصممت تفاصيله بعناية، واتجمعت فيه الألوان والورود والنجوم، علشان يحكي حكاية مختلفة عن أي حكاية.</p>
+    <p>مش كل يوم بنلاقي هدية معمولة مخصوص لينا، ومش كل هدية بتكون مجرد شيء نمسكه بإيدينا... أحيانًا أجمل الهدايا بتكون تجربة نعيشها وذكرى تفضل معانا.</p>
+    <p class="highlight" style="font-size:1.7rem">تيمي... ❤️</p>
+    <p>العالم ده مستنيكي إنتِ بالذات. وكل صفحة فيه مخبية ليكي حكاية جديدة، وكل خطوة هتقربك من مفاجأة اتعملت مخصوص علشانك.</p>
+    <div class="divider"></div>
+    <p class="pink">مستعدة تبدأي رحلتك في عالمك السري؟</p>
+    <button class="btn" onclick="goTo(2)">ابدئي حكايتكِ يا تيمي ✨</button>
+</div>
+<div class="scroll-hint">اسحبي لأسفل لاكتشاف عالمكِ ↓</div>
+</section>
+
+<!-- 2: قصر النجوم -->
+<section class="section" id="sec-2">
+<div class="glass-card">
+    <div class="eyebrow">THE FIRST KINGDOM</div>
+    <h2>STAR PALACE</h2>
+    <div class="subtitle">قصر النجوم</div>
+    <p>أهلًا بيكي في قصر النجوم... أول مكان يستقبلك في عالمك الخاص.</p>
+    <p>هنا السماء أقرب، والنجوم أكثر لمعانًا، وكل ضوء صغير كأنه رسالة مستنياكي تكتشفيها.</p>
+    <p>بيقولوا إن كل نجمة ليها حكاية، وإن أجمل النجوم مش بالضرورة تكون الأبعد... أحيانًا بتكون النجمة اللي وجودها بيخلي المكان كله أجمل.</p>
+    <p>وفي القصر ده فيه ثلاث رموز سحرية. كل رمز منهم بيمثل معنى جميل:</p>
+    <p><span class="highlight">🔮 الخيال:</span> لأن أجمل الحكايات بتبدأ بفكرة.<br><span class="highlight">⭐ الأمل:</span> لأن كل بداية جميلة تستحق فرصة.<br><span class="highlight">🌟 النور:</span> لأن وجود الأشخاص المميزين بيضيف للحياة نورًا.</p>
+    <p class="pink">المسي الرموز الثلاثة علشان تضيئي القصر وتفتحي الطريق.</p>
+    <div class="interactive-area" id="runes-container">
+        <span class="rune" role="button" tabindex="0" aria-label="رمز الخيال" onclick="activateRune(this)" onkeydown="activateRuneKey(event,this)">🔮</span>
+        <span class="rune" role="button" tabindex="0" aria-label="رمز الأمل" onclick="activateRune(this)" onkeydown="activateRuneKey(event,this)">⭐</span>
+        <span class="rune" role="button" tabindex="0" aria-label="رمز النور" onclick="activateRune(this)" onkeydown="activateRuneKey(event,this)">🌟</span>
+    </div>
+    <button class="btn" id="btn-sec-2" disabled onclick="goTo(3)">أضيئي نجوم القصر ⭐</button>
+</div>
+<div class="scroll-hint">العالم التالي ينتظركِ ↓</div>
+</section>
+
+<!-- 3: حديقة الذكريات -->
+<section class="section" id="sec-3">
+<div class="glass-card">
+    <div class="eyebrow">A GARDEN OF BEAUTIFUL MOMENTS</div>
+    <h2>MEMORIES GARDEN</h2>
+    <div class="subtitle">حديقة الذكريات</div>
+    <p>وصلتي إلى حديقة الذكريات... المكان اللي الورود فيه بتحكي بدل الكلام، والفوانيس بتنور كأنها بتحافظ على لحظات جميلة.</p>
+    <p>فيه لحظات صغيرة ممكن تعدّي على الناس عادي، لكن لما ترتبط بحد مميز بتفضل ليها قيمة مختلفة.</p>
+    <p>كلمة حلوة في وقتها، اهتمام من غير مناسبة، سؤال بسيط عن يومك، وضحكة بتيجي فجأة... حاجات بسيطة، لكنها بتصنع ذكريات جميلة.</p>
+    <p>وكل مناسبة جميلة ممكن تكون فرصة نفتكر فيها قيمة المشاعر الطيبة، والاهتمام، والتقدير، وكل التفاصيل الحلوة.</p>
+    <div class="divider"></div>
+    <p class="highlight">خمس نجوم اختبأت بين الورود!</p>
+    <p>ابحثي عنها واحدة واحدة، واجمعي نورها لتكتشفي الرسالة المخفية.</p>
+    <div class="interactive-area" id="stars-container"></div>
+    <p id="stars-count" class="pink">النجوم المكتشفة: 0 من 5</p>
+    <button class="btn" id="btn-sec-3" disabled onclick="goTo(4)">اكتشفي الرسالة 🌹</button>
+</div>
+<div class="scroll-hint">تابعي الرحلة ↓</div>
+</section>
+
+<!-- 4: بحيرة الأمنيات -->
+<section class="section" id="sec-4">
+<div class="glass-card">
+    <div class="eyebrow">WHERE DREAMS MEET THE STARS</div>
+    <h2>WISHES LAKE</h2>
+    <div class="subtitle">بحيرة الأمنيات</div>
+    <p>خدي لحظة هدوء... إنتِ دلوقتي قدام بحيرة جميلة، القمر بينعكس على ميتها، والنجوم حواليها كأنها بتسمع الأمنيات.</p>
+    <p>كل إنسان عنده أحلام بيتمنى يشوفها حقيقة، وأمنيات صغيرة بيحتفظ بيها في قلبه، وأشياء بسيطة ممكن تخلي يومه أجمل.</p>
+    <div class="divider"></div>
+    <p>قدامك ثلاث نجمات، وكل واحدة بتمثل أمنية مختلفة:</p>
+    <p><span class="highlight">نجمة الأمل ✨</span><br>لأيام مليانة نجاح وبدايات جميلة.<br><br><span class="highlight">نجمة المودة ❤️</span><br>لمشاعر صادقة واهتمام متبادل وذكريات حلوة.<br><br><span class="highlight">نجمة السلام 💜</span><br>لقلب مطمئن وأيام هادية وسعادة مستمرة.</p>
+    <p class="pink">اختاري الأمنية الأقرب لقلبكِ.</p>
+    <div class="interactive-area">
+        <button class="choice-btn" onclick="makeWish(this,'الأمل')">✨ الأمل</button>
+        <button class="choice-btn" onclick="makeWish(this,'المودة')">❤️ المودة</button>
+        <button class="choice-btn" onclick="makeWish(this,'السلام')">💜 السلام</button>
+    </div>
+    <p id="wish-message" class="highlight" aria-live="polite"></p>
+    <button class="btn" id="btn-sec-4" disabled onclick="goTo(5)">احملي أمنيتكِ معكِ 💎</button>
+</div>
+<div class="scroll-hint">هناك سر ينتظركِ ↓</div>
+</section>
+
+<!-- 5: غرفة الأسرار -->
+<section class="section" id="sec-5">
+<div class="glass-card">
+    <div class="eyebrow">THE SECRET IS NEAR</div>
+    <h2>SECRET CHAMBER</h2>
+    <div class="subtitle">غرفة الأسرار</div>
+    <p>وصلتي إلى غرفة الأسرار... المكان اللي كل حاجة فيه وراها معنى، وكل باب بيخبي جزء من الحكاية.</p>
+    <p>افتكري الأماكن اللي عديتي عليها: قصر النجوم، وحديقة الذكريات، وبحيرة الأمنيات.</p>
+    <p>هل لاحظتي إن كل مكان كان مختلف؟ كل لون كان مختار بعناية، وكل رسالة كانت مكتوبة علشان توصلك لمعنى معين.</p>
+    <p>لكن فيه سؤال مهم... مين الشخص اللي فكر في العالم ده؟ ومين اللي جمع الأماكن دي في رحلة واحدة؟ ومين اللي أراد أن تكون الهدية مختلفة عن أي هدية عادية؟</p>
+    <div class="divider"></div>
+    <p class="pink">اختاري الوصف الأقرب لصاحب هذه الرحلة.</p>
+    <div class="interactive-area">
+        <button class="choice-btn" onclick="solveRiddle(this,false)">حارس القصر</button>
+        <button class="choice-btn" onclick="solveRiddle(this,true)">شخص صنع المفاجأة بحب ❤️</button>
+    </div>
+    <p id="riddle-message" aria-live="polite"></p>
+    <button class="btn" id="btn-sec-5" disabled onclick="goTo(6)">افتحي باب السر 🗝️</button>
+</div>
+<div class="scroll-hint">المفاجأة اقتربت ↓</div>
+</section>
+
+<!-- 6: جزيرة المفاجأة -->
+<section class="section" id="sec-6">
+<div class="glass-card">
+    <div class="eyebrow">A LITTLE SURPRISE FOR YOU</div>
+    <h2>SURPRISE ISLAND</h2>
+    <div class="subtitle">جزيرة المفاجأة</div>
+    <p>أخيرًا وصلتي إلى جزيرة المفاجآت... جزيرة بعيدة عن كل الأماكن اللي شفتيها، لكنها بتجمع كل أسرار الرحلة.</p>
+    <p>في قلب الجزيرة فيه ثلاثة صناديق، وكل صندوق مستني حد يختاره.</p>
+    <p>يمكن تكوني مش عارفة إيه اللي جواها، لكن أحيانًا جمال المفاجأة بيكون في إننا منعرفش نهايتها.</p>
+    <p>الرحلة دي كانت مليانة تفاصيل، وكل خطوة وصلتك للمكان ده. والآن فاضل اختيار واحد قبل الوصول للحقيقة.</p>
+    <div class="divider"></div>
+    <p class="highlight">اختاري صندوقًا واحدًا لفتح آخر مفاجأة!</p>
+    <div class="interactive-area">
+        <span class="rune" role="button" tabindex="0" aria-label="الصندوق الأول" onclick="openBox(this,'النجمة الذهبية')" onkeydown="openBoxKey(event,this,'النجمة الذهبية')">🎁</span>
+        <span class="rune" role="button" tabindex="0" aria-label="الصندوق الثاني" onclick="openBox(this,'مفتاح القمر')" onkeydown="openBoxKey(event,this,'مفتاح القمر')">📦</span>
+        <span class="rune" role="button" tabindex="0" aria-label="الصندوق الثالث" onclick="openBox(this,'جوهرة الحكاية')" onkeydown="openBoxKey(event,this,'جوهرة الحكاية')">🎀</span>
+    </div>
+    <p id="box-message" class="pink" aria-live="polite"></p>
+    <button class="btn" id="btn-sec-6" disabled onclick="goTo(7)">تابعي إلى العالم السحري 👑</button>
+</div>
+<div class="scroll-hint">البوابة الأخيرة تنتظركِ ↓</div>
+</section>
+
+<!-- 7: العالم السحري -->
+<section class="section" id="sec-7">
+<div class="glass-card">
+    <div class="eyebrow">THE WORLD OF MAGIC</div>
+    <h2>MAGIC WORLD</h2>
+    <div class="subtitle">العالم السحري</div>
+    <p>أهلًا بكِ في أكبر عوالم TIMIVERSE... المكان اللي بتجتمع فيه كل الأماكن اللي زرتيها.</p>
+    <p>هنا قصر النجوم بيضيء من بعيد، وحديقة الذكريات مليانة ورود، وبحيرة الأمنيات لسه محتفظة بنور القمر، وجزيرة المفاجأة بتستنى الحكاية تكمل.</p>
+    <p>كل مكان كان خطوة، وكل لغز كان جزءًا من الرحلة، وكل نجمة جمعتيها كانت بتقربك من الحقيقة.</p>
+    <div class="divider"></div>
+    <p>يمكن تكون الرحلة بدأت بعالم غريب، لكن دلوقتي بقى عندك المفتاح اللي يفتح آخر باب.</p>
+    <p class="highlight">خدي نفسًا عميقًا... الحقيقة أصبحت قريبة.</p>
+    <p>البوابة الأخيرة أمامكِ، وخلفها رسالة اتكتبت مخصوص علشانك.</p>
+    <button class="btn" onclick="goTo(8)">افتحي البوابة الأخيرة ❤️</button>
+</div>
+<div class="scroll-hint">الحقيقة في الصفحة التالية ↓</div>
+</section>
+
+<!-- 8: كشف الحقيقة -->
+<section class="section" id="sec-8">
+<div class="glass-card">
+    <div class="eyebrow">THE MOMENT OF TRUTH</div>
+    <h2>THE REVELATION</h2>
+    <div class="subtitle">الحقيقة التي كانت مخفية</div>
+    <p>تيمي...</p>
+    <p>قبل ما توصلي لنهاية الرحلة، عايزك تعرفي إن كل مكان شفتيه هنا كان جزءًا من فكرة واحدة.</p>
+    <p>القصر، والحديقة، والبحيرة، والغرفة، والجزيرة... مكنوش مجرد صور وخلفيات.</p>
+    <p>كل صفحة اتعملت علشان تحكي جزءًا من الهدية، وكل تفصيلة اتاختارت علشان تكون الرحلة مختلفة.</p>
+    <p>كنت عايز أقدم لكِ حاجة مش تقليدية، حاجة تفتحيها وتستكشفيها، وتفضلي فاكرة إن فيه شخص بذل وقتًا ومجهودًا علشان يصنع لكِ مفاجأة جميلة.</p>
+    <div class="divider"></div>
+    <p class="pink">والآن... انتهى وقت الأسرار.</p>
+    <h1 class="glow-text">أنا يوسف ❤️</h1>
+    <p>أنا الشخص اللي صنع العالم ده من أجلك، واختار تفاصيله علشان تكوني بطلة حكايته.</p>
+    <p>يمكن مقدرتش أهديكي عالمًا حقيقيًا بين النجوم، لكن قدرت أصنع لكِ عالمًا صغيرًا، فيه تسع صفحات من الاهتمام، وتفاصيل كتير اتعملت مخصوص علشانك.</p>
+    <p>أتمنى إنك تفتكري الرحلة دي بابتسامة، وإن الهدية دي تكون ذكرى لطيفة في يوم مميز.</p>
+    <p class="pink" style="font-size:1.2rem">كل يوم وأنتِ بخير يا تيمي. ❤️</p>
+    <span class="signature">YOUSEF — FOR TIMI</span>
+    <button class="btn" onclick="goTo(9)">افتحي هديتكِ الأخيرة 🎁</button>
+</div>
+<div class="scroll-hint">باقي المفاجأة الأخيرة ↓</div>
+</section>
+
+<!-- 9: الهدية النهائية -->
+<section class="section" id="sec-9">
+<div class="glass-card">
+    <div class="eyebrow">MADE ESPECIALLY FOR YOU</div>
+    <h2>THE GIFT</h2>
+    <div class="subtitle">إلى تيمي...</div>
+    <p>وصلتي لنهاية الرحلة يا تيمي... لكن أتمنى إن الحكاية دي تفضل ذكرى جميلة عندك.</p>
+    <p>في يوم مميز زي ده، حبيت أقدم لكِ هدية مختلفة. مش مجرد شيء يتفتح وينتهي، لكن تجربة فيها اكتشاف ومفاجآت ورسائل.</p>
+    <p>كل صفحة كانت جزءًا من الهدية، وكل خلفية كانت اختيارًا، وكل كلمة كانت محاولة علشان أخلي اليوم ده مميزًا.</p>
+    <div class="divider"></div>
+    <p class="highlight">إلى صاحبة هذه الحكاية...</p>
+    <p>أتمنى لكِ أيامًا جميلة، وأحلامًا تتحقق، ونجاحات تفرح قلبك، وضحكات كتير من قلبك.</p>
+    <p>أتمنى أن تفضلي دائمًا محاطة بالخير، وأن تلاقي في كل يوم سببًا جديدًا للسعادة.</p>
+    <p class="pink">شكرًا لأنك كنتِ جزءًا من هذه الحكاية.</p>
+    <div class="divider"></div>
+    <h2 style="color:var(--pink);font-size:1.6rem">A DAY MADE FOR YOU</h2>
+    <p class="highlight">TO MY SPECIAL TIMI ❤️</p>
+    <p>With love,</p>
+    <span class="signature">YOUSEF</span>
+    <div class="final-message">
+        Some gifts are opened.<br>
+        Some memories are kept.<br>
+        And some little worlds<br>
+        are made with love.<br><br>
+        <span class="highlight">THIS ONE WAS MADE FOR YOU.</span>
+    </div>
+    <button class="btn" onclick="restartJourney()">عيشي الرحلة من البداية 🔄</button>
+</div>
+</section>
+
+</div>
+
+<script>
+const container = document.getElementById("scroll-container");
+const sections = Array.from(document.querySelectorAll(".section"));
+const progress = document.getElementById("progress");
+const pageNumber = document.getElementById("page-number");
+const heartsBox = document.getElementById("hearts");
+
+let currentPage = 1;
+let restoring = true;
+let scrollSaveTimer = null;
+
+// تم تغيير اسم المفتاح الخاص بـ تيمي
+function safeStorageGet(key) {
+    try { return localStorage.getItem(key); }
+    catch (error) { return null; }
+}
+
+function safeStorageSet(key,value) {
+    try { localStorage.setItem(key,value); }
+    catch (error) {}
+}
+
+function safeStorageRemove(key) {
+    try { localStorage.removeItem(key); }
+    catch (error) {}
+}
+
+function updatePage(index) {
+    if (index < 0 || index >= sections.length) return;
+
+    currentPage = index + 1;
+    sections.forEach((section,i) => {
+        section.classList.toggle("active",i === index);
+    });
+
+    progress.style.width = ((index + 1) / sections.length * 100) + "%";
+    pageNumber.textContent =
+        String(index + 1).padStart(2,"0") +
+        " / " +
+        String(sections.length).padStart(2,"0");
+
+    if (!restoring) safeStorageSet("timiversePage",currentPage);
+}
+
+function detectCurrentPage() {
+    const containerRect = container.getBoundingClientRect();
+    const center = containerRect.top + containerRect.height / 2;
+    let bestIndex = 0;
+    let bestDistance = Infinity;
+
+    sections.forEach((section,index) => {
+        const rect = section.getBoundingClientRect();
+        const sectionCenter = rect.top + rect.height / 2;
+        const distance = Math.abs(sectionCenter - center);
+        if (distance < bestDistance) {
+            bestDistance = distance;
+            bestIndex = index;
+        }
+    });
+
+    updatePage(bestIndex);
+}
+
+container.addEventListener("scroll",() => {
+    if (scrollSaveTimer) clearTimeout(scrollSaveTimer);
+    scrollSaveTimer = setTimeout(detectCurrentPage,110);
+},{passive:true});
+
+function goTo(number) {
+    const target = sections[number - 1];
+    if (!target) return;
+    target.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+window.addEventListener("load",() => {
+    generateHiddenStars();
+
+    // تم تغيير المفتاح هنا لـ تيمي
+    const saved = Number(safeStorageGet("timiversePage"));
+    if (saved >= 1 && saved <= sections.length) {
+        container.scrollTop = sections[saved - 1].offsetTop - container.offsetTop;
+        updatePage(saved - 1);
+    } else {
+        container.scrollTop = 0;
+        updatePage(0);
+    }
+
+    requestAnimationFrame(() => {
+        restoring = false;
+        detectCurrentPage();
+    });
+});
+
+function restartJourney() {
+    safeStorageRemove("timiversePage");
+    resetInteractions();
+    container.scrollTo({top:0,behavior:"smooth"});
+    updatePage(0);
+}
+
+/* قصر النجوم */
+let runesActivated = 0;
+
+function activateRune(element) {
+    if (element.classList.contains("active")) return;
+    element.classList.add("active");
+    runesActivated++;
+
+    if (runesActivated === 3) {
+        document.getElementById("btn-sec-2").disabled = false;
+    }
+}
+
+function activateRuneKey(event,element) {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        activateRune(element);
+    }
+}
+
+/* حديقة الذكريات */
+function generateHiddenStars() {
+    const box = document.getElementById("stars-container");
+    if (box.children.length) return;
+
+    for (let i=0;i<5;i++) {
+        const star = document.createElement("span");
+        star.className = "hidden-star";
+        star.textContent = "✨";
+        star.setAttribute("role","button");
+        star.setAttribute("tabindex","0");
+        star.setAttribute("aria-label",`النجمة رقم ${i+1}`);
+
+        const collect = () => {
+            if (star.classList.contains("active")) return;
+            star.classList.add("active");
+            star.setAttribute("aria-pressed","true");
+
+            const count = box.querySelectorAll(".active").length;
+            document.getElementById("stars-count").textContent =
+                `النجوم المكتشفة: ${count} من 5`;
+
+            if (count === 5) {
+                document.getElementById("btn-sec-3").disabled = false;
+            }
+        };
+
+        star.addEventListener("click",collect);
+        star.addEventListener("keydown",event => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                collect();
+            }
+        });
+        box.appendChild(star);
+    }
+}
+
+/* بحيرة الأمنيات */
+function makeWish(button,name) {
+    document.querySelectorAll("#sec-4 .choice-btn").forEach(btn => {
+        btn.classList.remove("selected");
+        btn.setAttribute("aria-pressed","false");
+    });
+
+    button.classList.add("selected");
+    button.setAttribute("aria-pressed","true");
+
+    document.getElementById("wish-message").textContent =
+        `تم اختيار نجمة ${name}... نتمنى أن تتحقق أمنيتكِ 💎`;
+
+    document.getElementById("btn-sec-4").disabled = false;
+}
+
+/* غرفة الأسرار */
+function solveRiddle(button,correct) {
+    const message = document.getElementById("riddle-message");
+
+    if (!correct) {
+        message.textContent = "فكري في الشخص الذي صنع هذه الرحلة خصيصًا لكِ 💜";
+        message.style.color = "#ffd0e3";
+        return;
+    }
+
+    document.querySelectorAll("#sec-5 .choice-btn").forEach(btn => {
+        btn.disabled = true;
+        btn.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+    message.textContent = "أحسنتِ! يبدو أنكِ اقتربتِ من معرفة السر ❤️";
+    message.style.color = "#ffe7b0";
+    document.getElementById("btn-sec-5").disabled = false;
+}
+
+/* جزيرة المفاجأة */
+let boxWasOpened = false;
+
+function openBox(element,reward) {
+    if (boxWasOpened) return;
+    boxWasOpened = true;
+
+    const boxes = document.querySelectorAll("#sec-6 .rune");
+    boxes.forEach(box => {
+        box.style.pointerEvents = "none";
+        box.style.opacity = ".32";
+        box.setAttribute("aria-disabled","true");
+    });
+
+    element.style.pointerEvents = "none";
+    element.style.opacity = "1";
+    element.textContent = "👑";
+    element.classList.add("active");
+
+    document.getElementById("box-message").textContent =
+        `وجدتِ ${reward}... القطعة الأخيرة من عالمكِ! ✨`;
+
+    document.getElementById("btn-sec-6").disabled = false;
+}
+
+function openBoxKey(event,element,reward) {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openBox(element,reward);
+    }
+}
+
+/* إعادة تصفير الألغاز */
+function resetInteractions() {
+    runesActivated = 0;
+    document.querySelectorAll("#runes-container .rune").forEach(r => r.classList.remove("active"));
+    document.getElementById("btn-sec-2").disabled = true;
+
+    document.querySelectorAll("#stars-container .hidden-star").forEach(s => {
+        s.classList.remove("active");
+        s.removeAttribute("aria-pressed");
+    });
+    document.getElementById("stars-count").textContent = "النجوم المكتشفة: 0 من 5";
+    document.getElementById("btn-sec-3").disabled = true;
+
+    document.querySelectorAll("#sec-4 .choice-btn").forEach(b => {
+        b.classList.remove("selected");
+        b.setAttribute("aria-pressed", "false");
+    });
+    document.getElementById("wish-message").textContent = "";
+    document.getElementById("btn-sec-4").disabled = true;
+
+    document.querySelectorAll("#sec-5 .choice-btn").forEach(b => {
+        b.disabled = false;
+        b.classList.remove("selected");
+    });
+    const riddle = document.getElementById("riddle-message");
+    riddle.textContent = "";
+    riddle.style.color = "";
+    document.getElementById("btn-sec-5").disabled = true;
+
+    boxWasOpened = false;
+    ["🎁", "📦", "🎀"].forEach((icon, i) => {
+        const box = document.querySelectorAll("#sec-6 .rune")[i];
+        box.textContent = icon;
+        box.classList.remove("active");
+        box.style.pointerEvents = "";
+        box.style.opacity = "";
+        box.removeAttribute("aria-disabled");
+    });
+    document.getElementById("box-message").textContent = "";
+    document.getElementById("btn-sec-6").disabled = true;
+}
+
+/* القلوب المتحركة */
+function createHeart() {
+    if (document.hidden || heartsBox.childElementCount >= 14) return;
+
+    const heart = document.createElement("span");
+    const symbols = ["♡","♥","💗","✨","💖"];
+
+    heart.className = "heart";
+    heart.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (12 + Math.random()*18) + "px";
+    heart.style.animationDuration = (7 + Math.random()*4) + "s";
+    heart.style.color = Math.random() > .5 ? "#f3a6c8" : "#e8d5a3";
+
+    heartsBox.appendChild(heart);
+    heart.addEventListener("animationend",() => heart.remove(),{once:true});
+}
+
+const reduceMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (!reduceMotion) {
+    setInterval(createHeart,1500);
+}
+
+/* ===== الموسيقى ===== */
+const music = document.getElementById("bg-music");
+const musicBtn = document.getElementById("music-btn");
+const MUSIC_OFF_KEY = "timiverseMusicOff"; // مفتاح خاص بتيمي
+const MUSIC_VOLUME = 0.45;
+
+let musicStarted = false;
+
+function setMusicUI(playing) {
+    musicBtn.classList.toggle("playing", playing);
+    musicBtn.setAttribute("aria-pressed", playing ? "true" : "false");
+    musicBtn.setAttribute("aria-label", playing ? "إيقاف الموسيقى" : "تشغيل الموسيقى");
+}
+
+function fadeTo(target, ms = 1400) {
+    const from = music.volume;
+    const start = performance.now();
+    const step = now => {
+        const t = Math.min((now - start) / ms, 1);
+        music.volume = Math.max(0, Math.min(1, from + (target - from) * t));
+        if (t < 1 && !music.paused) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+}
+
+function removeKick() {
+    ["pointerdown", "keydown", "touchstart"].forEach(evt =>
+        window.removeEventListener(evt, kick)
+    );
+}
+
+function kick() {
+    if (!music.paused) { removeKick(); return; }
+    startMusic();
+}
+
+async function startMusic() {
+    if (musicStarted) return;
+    try {
+        music.volume = 0;
+        await music.play();
+        musicStarted = true;
+        setMusicUI(true);
+        fadeTo(MUSIC_VOLUME);
+        safeStorageSet(MUSIC_OFF_KEY, "false");
+        removeKick();
+    } catch (error) {
+        // المتصفح منع التشغيل التلقائي
+    }
+}
+
+function pauseMusic() {
+    music.pause();
+    setMusicUI(false);
+    safeStorageSet(MUSIC_OFF_KEY, "true");
+}
+
+musicBtn.addEventListener("click", () => {
+    if (music.paused) startMusic();
+    else pauseMusic();
+});
+
+music.addEventListener("play",  () => setMusicUI(true));
+music.addEventListener("pause", () => setMusicUI(false));
+
+const musicWasOff = safeStorageGet(MUSIC_OFF_KEY) === "true";
+
+if (!musicWasOff) {
+    startMusic(); 
+    ["pointerdown", "keydown", "touchstart"].forEach(evt =>
+        window.addEventListener(evt, kick, { passive: true })
+    );
+}
+</script>
+</body>
+      </html>
